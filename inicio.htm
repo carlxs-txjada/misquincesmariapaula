@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Quince Años</title>
+    <!-- Fuentes estilizadas de Google: Great Vibes (Script clásico), Cormorant Garamond (Serif elegante) y Montserrat (Lectura limpia) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blush-pink: #FADADD;
+            --rose-pink: #E8B4B8;
+            --deep-rose: #C67A85;
+            --bg-color: #FEFAFB;
+            --text-main: #5C4A51;
+            --text-light: #8A737D;
+            --white: #FFFFFF;
+            --gold-accent: #D4AF37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at top right, #fff0f3, transparent 40%),
+                              radial-gradient(circle at bottom left, #ffe6ea, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5em;
+            color: var(--deep-rose);
+            margin: 0;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(198, 122, 133, 0.15);
+            line-height: 1.1;
+        }
+
+        .header .date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1em;
+            margin-top: 20px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--rose-pink);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 20px 60px;
+            position: relative;
+        }
+
+        .quote {
+            font-size: 1.6em;
+            font-style: italic;
+            text-align: center;
+            margin: 0 auto 50px;
+            color: var(--deep-rose);
+            padding: 0 30px;
+            max-width: 700px;
+            line-height: 1.4;
+        }
+
+        /* CÓDIGO DE VESTIMENTA */
+        .dress-code {
+            text-align: center;
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(232, 180, 184, 0.15);
+            border: 1px solid var(--blush-pink);
+            position: relative;
+        }
+
+        .dress-code::before, .dress-code::after {
+            content: "✧";
+            color: var(--rose-pink);
+            font-size: 1.5em;
+            position: absolute;
+            top: 35px;
+        }
+        
+        .dress-code::before { left: 40px; }
+        .dress-code::after { right: 40px; }
+
+        .dress-code h2 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--deep-rose);
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .dress-code p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1em;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .dress-code .note {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2em;
+            font-style: italic;
+            color: var(--text-light);
+            margin-top: 15px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        /* DETALLES DEL EVENTO (TARJETAS) */
+        .event-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(232, 180, 184, 0.15);
+            border-top: 4px solid var(--rose-pink);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card h3 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--deep-rose);
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .card .location {
+            font-size: 1.6em;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .card .time {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-light);
+            font-size: 1em;
+            font-weight: 300;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* BOTONES */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            padding: 12px 20px;
+            background-color: var(--white);
+            color: var(--deep-rose);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 400;
+            font-size: 0.85em;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--rose-pink);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--rose-pink);
+            color: var(--white);
+        }
+
+        /* CONFIRMACIÓN (RSVP) */
+        .rsvp-section {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .rsvp-section h2 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--deep-rose);
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .rsvp-section p {
+            font-size: 1.4em;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            padding: 16px 45px;
+            background-color: var(--deep-rose); 
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 1em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 25px rgba(198, 122, 133, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #A86570;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(198, 122, 133, 0.4);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 4em; }
+            .event-details { flex-direction: column; }
+            .card { width: 100%; }
+            .dress-code::before, .dress-code::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Mis Quince Años</h1>
+        <div class="date">11 de Julio</div>
+    </header>
+
+    <div class="container">
+        <div class="quote">
+            "Entre moños, destellos y sueños, ha llegado el momento de abrir las puertas a la noche más especial de mi historia."
+        </div>
+
+        <!-- CÓDIGO DE VESTIMENTA -->
+        <section class="dress-code">
+            <h2>Dress Code</h2>
+            <p>Elegante / Formal</p>
+            <div class="note">Te invitamos a lucir espectacular.<br><strong>El color rosa, en todas sus tonalidades, ha sido reservado especialmente para la quinceañera.</strong></div>
+        </section>
+
+        <!-- DETALLES DEL EVENTO -->
+        <section class="event-details">
+            <!-- Tarjeta Ceremonia -->
+            <div class="card">
+                <h3>Ceremonia</h3>
+                <div class="location">Capilla San Antonio</div>
+                <div class="time">3:30 P.M.</div>
+                
+                <div class="btn-group">
+                    <a href="https://www.google.com/maps/place/Capilla+San+Antonio/@6.220095,-75.2492039,1249m/data=!3m2!1e3!4b1!4m6!3m5!1s0x8e441ddf9527fe59:0xaba95569043f9fd6!8m2!3d6.220095!4d-75.246629!16s%2Fg%2F11b7qc0cmd?entry=ttu" target="_blank" class="btn">Ver ubicación</a>
+                    <a href="https://www.google.com/maps/place/Capilla+San+Antonio/@6.220095,-75.2492039,1249m/data=!3m2!1e3!4b1!4m6!3m5!1s0x8e441ddf9527fe59:0xaba95569043f9fd6!8m2!3d6.220095!4d-75.246629!16s%2Fg%2F11b7qc0cmd?entry=ttu" target="_blank" class="btn">Cómo llegar</a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Recepción -->
+            <div class="card">
+                <h3>Recepción</h3>
+                <div class="location">Parinzzi</div>
+                <div class="time">7:00 P.M.</div>
+                
+                <div class="btn-group">
+                    <a href="https://www.google.com/maps/place/Hotel+y+Caba%C3%B1as+Parinzzi/@6.2074891,-75.2265393,2498m/data=!3m2!1e3!4b1!4m9!3m8!1s0x8e441d3cfc193289:0xf21aa06c6d5867de!5m2!4m1!1i2!8m2!3d6.2074838!4d-75.223959!16s%2Fg%2F11kc2rxq2t?entry=ttu" target="_blank" class="btn">Ver ubicación</a>
+                    <a href="https://www.google.com/maps/place/Hotel+y+Caba%C3%B1as+Parinzzi/@6.2074891,-75.2265393,2498m/data=!3m2!1e3!4b1!4m9!3m8!1s0x8e441d3cfc193289:0xf21aa06c6d5867de!5m2!4m1!1i2!8m2!3d6.2074838!4d-75.223959!16s%2Fg%2F11kc2rxq2t?entry=ttu" target="_blank" class="btn">Cómo llegar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIRMACIÓN DE ASISTENCIA -->
+        <section class="rsvp-section">
+            <h2>Confirma tu Asistencia</h2>
+            <p>Es muy importante para mí contar con tu presencia.</p>
+            <a href="https://wa.me/573128490385" target="_blank" class="btn-whatsapp">
+                Confirmar por WhatsApp
+            </a>
+        </section>
+    </div>
+
+</body>
+</html>
